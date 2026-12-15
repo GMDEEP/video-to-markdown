@@ -28,7 +28,7 @@ if command -v yt-dlp &>/dev/null; then
     echo "✓ yt-dlp: $(yt-dlp --version)"
 else
     echo "Installing yt-dlp..."
-    pip install yt-dlp
+    pip install -U yt-dlp
 fi
 
 # Python packages
@@ -36,9 +36,9 @@ echo ""
 echo "Installing Python packages..."
 
 # For Facebook impersonation support, install yt-dlp with curl-cffi
-pip install "yt-dlp[default,curl-cffi]" 2>/dev/null || pip install yt-dlp
+pip install -U "yt-dlp[default,curl-cffi]" 2>/dev/null || pip install -U yt-dlp
 
-pip install -r "$SCRIPT_DIR/requirements.txt"
+pip install -U -r "$SCRIPT_DIR/requirements.txt"
 
 echo ""
 echo "=== Setup complete ==="
